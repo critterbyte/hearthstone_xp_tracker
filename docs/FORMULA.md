@@ -37,8 +37,8 @@ XP = round(xpSeconds × rate)
 
 | Mode | Win | Loss |
 |---|---:|---:|
-| Ranked (Standard and Wild) | 0.130515 XP/s (470 XP/h) | 0.0932 XP/s (336 XP/h) |
-| Casual, Tavern Brawl and Arena | 0.0932 XP/s (336 XP/h) | 0.0666 XP/s (240 XP/h) |
+| Ranked (Standard and Wild) | 0.130515 XP/s (470 XP/h) | 0.093215 XP/s (336 XP/h) |
+| Casual, Tavern Brawl and Arena | 0.093215 XP/s (336 XP/h) | 0.0666 XP/s (240 XP/h) |
 
 All values in this table are **measured**.
 
@@ -47,13 +47,15 @@ All values in this table are **measured**.
 - **Measured:** Arena pays exactly like Casual. Wins of 771.81 s, 1101.72 s and 712.97 s gave 72, 103 and 66 XP (0.0932 gives 71.93, 102.68 and 66.45), a loss of 1163.04 s gave 77 XP (0.0666 gives 77.46). With the Ranked rates it would have been 101, 144, 93 and 108 XP. Event XP follow the same formula as in the other modes.
 - **Measured:** a Tavern Brawl against the computer (PvE) gives nothing. Two losses of 1:39 and 4:29 against the Innkeeper gave 0 XP and 0 event XP. Wins against the computer are not measured yet. The tracker recognizes such games by the opponent's missing account in the log (`GameAccountId=[hi=0 lo=0]`).
 - Standard and Wild pay the same.
+- **Measured:** a tie pays the loss rate. A Ranked tie of 638.32 s gave 60 XP; the win rate would have given 83.
+- Duos (two players against two, new in December 2026) is not measured yet. The tracker stores Duos games without XP.
 
 These rates are the middle of ranges that fit every measured game:
 
 | Case | Range (XP/s) | Games |
 |---|---|---:|
 | Ranked win | 0.130505 to 0.130525 | 103 |
-| Ranked loss | 0.09317 to 0.093216 | 111 |
+| Ranked loss (and tie) | 0.093213 to 0.093216 | 244 |
 | Casual, Tavern Brawl or Arena win | 0.09306 to 0.093272 | 8 |
 | Casual, Tavern Brawl or Arena loss | 0.06649 to 0.066636 | 4 |
 
@@ -61,7 +63,8 @@ These rates are the middle of ranges that fit every measured game:
 
 - **Measured:** the lower limit of the Ranked win rate comes from a win of 425.27 s that gave 56 XP. With 0.1305 it would have been 55.498, so 55. The game was only 0.02 seconds short of the rounding limit. If the server counts a game a few hundredths of a second longer than the log timestamps show, a slightly lower rate would fit too.
 - **Measured:** the upper limit of the Ranked win rate comes from a win of 440.53 s that gave 57 XP. The rate used before, 0.13054, calculated 57.507, so 58. The game was only 0.05 seconds past the rounding limit.
-- **Measured:** the upper limit of the Ranked loss rate comes from a loss of 659.76 s that gave 61 XP.
+- **Measured:** the upper limit of the Ranked loss rate comes from a loss of 659.76 s that gave 61 XP. The lower limit comes from a tie of 638.32 s that gave 60 XP, and a loss of 1593.19 s that gave 149 XP fits it too. The rate used before, 0.0932, calculated 59.49 and 148.49 for these two games, so 1 XP too little each.
+- **Measured:** in rare cases the game counts a few tenths of a second more or less than the log shows. Two Ranked wins differed by 1 XP in opposite directions (a 180.00 s win gave 24 XP instead of 23.49, so 23). A game that ends within half a second of a rounding step can therefore differ by 1 XP.
 - With these ranges, a win cannot pay exactly 1.40 times a loss: that would need a loss rate of at least 0.093218, but the losses allow at most 0.093216.
 
 The sources agree in general:

@@ -13,11 +13,13 @@ public static class XpRates
     // 0.13054 until a 440.53 s win gave 57 XP instead of 58.
     public const double RankedWin = 0.130515;
 
-    // Measured range 0.09317 to 0.093216.
-    public const double RankedLoss = 0.0932;
+    // Measured range 0.093213 to 0.093216, this value is the middle. A tie pays the same rate.
+    // 0.0932 was used until a 638.32 s tie gave 60 XP instead of 59 and a 1593.19 s loss gave 149 XP instead of 148.
+    public const double RankedLoss = 0.093215;
 
     // Casual, Tavern Brawl and Arena pay the same rates (Arena measured in 4 games in November 2026).
-    public const double CasualWin = 0.0932;
+    // A win there pays the Ranked loss rate.
+    public const double CasualWin = RankedLoss;
     public const double CasualLoss = 0.0666;
 
     // XP time is capped at about 30 minutes per game (stated by a Blizzard developer in 2020, not measured yet).
@@ -27,11 +29,12 @@ public static class XpRates
     public const double MinXpSeconds = 60;
 
     /// <summary>
-    /// Returns the rate for a mode and result, or null if it has not been measured (other modes, ties).
+    /// Returns the rate for a mode and result, or null if it has not been measured (other modes, unknown results).
+    /// A tie pays the loss rate (measured in December 2026: a Ranked tie of 638.32 s gave 60 XP).
     /// </summary>
     public static double? RateFor(GameMode mode, GameResult result)
     {
-        if (result != GameResult.Win && result != GameResult.Loss)
+        if (result == GameResult.Unknown)
         {
             return null;
         }

@@ -34,6 +34,7 @@ mode.Casual=Casual
 mode.TavernBrawl=Tavern Brawl
 mode.TavernBrawlPvE=Tavern Brawl (PvE)
 mode.Arena=Arena
+mode.Duos=Duos
 mode.Other=Other
 format.Wild=Wild
 format.Standard=Standard

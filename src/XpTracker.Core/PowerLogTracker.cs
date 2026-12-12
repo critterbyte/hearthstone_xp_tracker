@@ -394,6 +394,7 @@ public sealed class PowerLogTracker
                 "GT_CASUAL" => GameMode.Casual,
                 "GT_TAVERNBRAWL" => GameMode.TavernBrawl,
                 "GT_ARENA" => GameMode.Arena,
+                "GT_HEARTHSTONE_DUOS_RANDOMS" => GameMode.Duos,
                 _ => GameMode.Other,
             };
         }

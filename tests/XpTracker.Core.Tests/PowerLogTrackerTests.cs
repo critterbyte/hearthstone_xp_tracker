@@ -251,6 +251,7 @@ public class PowerLogTrackerTests
     [InlineData("GT_CASUAL", "FT_WILD", GameMode.Casual)]
     [InlineData("GT_RANKED", "FT_TWIST", GameMode.Other)]
     [InlineData("GT_CASUAL", "FT_CLASSIC", GameMode.Other)]
+    [InlineData("GT_HEARTHSTONE_DUOS_RANDOMS", "FT_WILD", GameMode.Duos)]
     [InlineData("GT_ARENA", "FT_TWIST", GameMode.Arena)]
     public void RankedAndCasual_AreMeasuredInStandardAndWildOnly(string gameType, string formatType, GameMode expected)
     {

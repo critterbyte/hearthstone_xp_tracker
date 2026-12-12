@@ -15,7 +15,9 @@ public class XpRatesTests
     [InlineData(412.58, XpRates.RankedLoss, 38)]
     [InlineData(498.78, XpRates.RankedLoss, 46)] // 0.09323 would give 47
     [InlineData(659.76, XpRates.RankedLoss, 61)] // upper limit of the loss rate: 0.093217 would give 62
-    [InlineData(359.56, XpRates.RankedLoss, 34)] // lower limit of the loss rate: 0.09312 would give 33
+    [InlineData(359.56, XpRates.RankedLoss, 34)] // 0.09312 would give 33
+    [InlineData(1593.19, XpRates.RankedLoss, 149)] // 0.0932 gave 148
+    [InlineData(638.32, XpRates.RankedLoss, 60)] // a tie; lower limit of the loss rate: 0.0932 gave 59
     [InlineData(933.37, XpRates.RankedLoss, 87)]
     [InlineData(1037.00, XpRates.CasualWin, 97)]
     [InlineData(413.63, XpRates.CasualLoss, 28)]
@@ -35,6 +37,8 @@ public class XpRatesTests
     [InlineData(GameMode.Ranked, GameResult.Loss, XpRates.RankedLoss)]
     [InlineData(GameMode.Casual, GameResult.Win, XpRates.CasualWin)]
     [InlineData(GameMode.TavernBrawl, GameResult.Loss, XpRates.CasualLoss)]
+    [InlineData(GameMode.Ranked, GameResult.Tie, XpRates.RankedLoss)]
+    [InlineData(GameMode.Casual, GameResult.Tie, XpRates.CasualLoss)]
     public void RateFor_ReturnsMeasuredRates(GameMode mode, GameResult result, double expected)
     {
         Assert.Equal(expected, XpRates.RateFor(mode, result));
@@ -42,7 +46,8 @@ public class XpRatesTests
 
     [Theory]
     [InlineData(GameMode.Other, GameResult.Win)]
-    [InlineData(GameMode.Ranked, GameResult.Tie)]
+    [InlineData(GameMode.Duos, GameResult.Win)]
+    [InlineData(GameMode.Duos, GameResult.Tie)]
     [InlineData(GameMode.Ranked, GameResult.Unknown)]
     public void RateFor_ReturnsNullWhenNotMeasured(GameMode mode, GameResult result)
     {
