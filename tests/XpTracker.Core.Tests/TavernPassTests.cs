@@ -181,7 +181,7 @@ public sealed class TavernPassTests : IDisposable
         var summary = Dashboard.Summary(new[] { shortGame }, DateTime.MinValue, At("12:00:00"), null);
         var lost = Dashboard.Lost(new[] { shortGame }, summary);
 
-        // 50 s × 0.0932 = 4.66 XP; with 20%: 5.59 → 6 (without the boost it would be 5).
+        // 50 s × 0.093215 = 4.66 XP; with 20%: 5.59 → 6 (without the boost it would be 5).
         Assert.Equal(6, lost.ShortGamesXp);
     }
 

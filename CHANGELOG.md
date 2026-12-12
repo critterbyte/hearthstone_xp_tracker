@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The loss rate is now 0.093215 XP per second instead of 0.0932 (measured range 0.093213 to 0.093216). A loss of 26:33 gave 149 XP in the game, the tracker showed 148. The same rate is used for wins in Casual, Tavern Brawl and Arena.
+- A tie now gives XP: it pays the loss rate (measured: a Ranked tie of 10:38 gave 60 XP). Until now the tracker stored ties without XP.
+
+### Added
+
+- Duos games are recognized and shown as "Duos". The mode is not measured yet, so these games are stored without XP, like other modes without rates.
+
 ## [0.2.1] - 2026-11-22
 
 A small fix for the overlay position.

@@ -51,12 +51,13 @@ public class XpDisplayTextTests
     }
 
     [Fact]
-    public void FinishedGame_WithUnmeasuredResult_ShowsUnknownXp()
+    public void FinishedTie_EarnsTheLossXp()
     {
         var clock = Started("10:00:00");
         clock.EndGame(At("10:05:00"), GameResult.Tie);
 
-        Assert.Equal("Earned:|unknown|", Rows(XpDisplayText.For(clock, GameMode.Ranked, At("10:06:00")))[3]);
+        // 300 s × 0.093215 = 27.96 → 28
+        Assert.Equal("Earned:|+28|xp", Rows(XpDisplayText.For(clock, GameMode.Ranked, At("10:06:00")))[3]);
     }
 
     [Fact]

@@ -34,6 +34,7 @@ mode.Casual=休閒模式
 mode.TavernBrawl=旅店大亂鬥
 mode.TavernBrawlPvE=旅店大亂鬥（PvE）
 mode.Arena=競技場
+mode.Duos=Duos
 mode.Other=其他
 format.Wild=開放
 format.Standard=標準

@@ -15,6 +15,12 @@ public enum GameMode
 
     /// <summary>Arena. Measured in November 2026: pays the Casual rates, event XP as in the other modes.</summary>
     Arena,
+
+    /// <summary>
+    /// Duos: two players against two (game type GT_HEARTHSTONE_DUOS_RANDOMS), new in December 2026.
+    /// Not measured yet, so games are stored without XP like other modes without rates.
+    /// </summary>
+    Duos,
 }
 
 public enum GameResult
